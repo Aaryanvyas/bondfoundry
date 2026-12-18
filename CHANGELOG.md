@@ -20,6 +20,14 @@ Notable changes to BondFoundry. The format follows
   `settlement_date`, they settle one business day earlier and carry one day less of
   accrued interest ([#122](https://github.com/esploro-group/bondfoundry/issues/122)).
 
+### Fixed
+
+- Agent role prompts (`packages/bondfoundry_agent/src/bondfoundry_agent/skills/*.md`): remove
+  references to unimplemented `flag_exception` tool and non-existent `bondfoundry://` URIs,
+  explicitly mark unwired roles (`credit_risk_analyst.md`, `mnpi_compliance_reviewer.md`,
+  `treasury_ops.md`), and add a drift test against the MCP server tool/resource registries
+  ([#115](https://github.com/esploro-group/bondfoundry/issues/115)).
+
 ### Security
 
 - The reports and positions REST endpoints are now scoped to the caller's tenant and
@@ -97,6 +105,14 @@ Notable changes to BondFoundry. The format follows
   (#37, #47, #48, #50, #51, #52, #53).
 - Position queries are tenant-scoped, and plain list requests no longer require optional query
   models (#76, #78).
+
+### Fixed
+
+- Agent role prompts (`packages/bondfoundry_agent/src/bondfoundry_agent/skills/*.md`): remove
+  references to unimplemented `flag_exception` tool and non-existent `bondfoundry://` URIs,
+  explicitly mark unwired roles (`credit_risk_analyst.md`, `mnpi_compliance_reviewer.md`,
+  `treasury_ops.md`), and add a drift test against the MCP server tool/resource registries
+  ([#115](https://github.com/esploro-group/bondfoundry/issues/115)).
 
 ### Security
 
