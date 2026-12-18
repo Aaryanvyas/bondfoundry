@@ -106,14 +106,6 @@ Notable changes to BondFoundry. The format follows
 - Position queries are tenant-scoped, and plain list requests no longer require optional query
   models (#76, #78).
 
-### Fixed
-
-- Agent role prompts (`packages/bondfoundry_agent/src/bondfoundry_agent/skills/*.md`): remove
-  references to unimplemented `flag_exception` tool and non-existent `bondfoundry://` URIs,
-  explicitly mark unwired roles (`credit_risk_analyst.md`, `mnpi_compliance_reviewer.md`,
-  `treasury_ops.md`), and add a drift test against the MCP server tool/resource registries
-  ([#115](https://github.com/esploro-group/bondfoundry/issues/115)).
-
 ### Security
 
 - `PositionRepository.upsert_position` now requires a keyword-only `tenant_id` argument and scopes position lookups, creates, and updates by tenant, backed by a `(tenant_id, portfolio_id, isin, as_of)` unique constraint in migration `012_position_tenant_unique` ([#79](https://github.com/esploro-group/bondfoundry/issues/79)). Trade endpoints resolve the owning tenant from the portfolio row rather than request input.
