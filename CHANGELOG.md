@@ -39,6 +39,8 @@ Notable changes to BondFoundry. The format follows
 ### Fixed
 
 - FIX `ExecutionReport` writes quantities and prices as plain decimals, so an order sent as `38=1e6` is echoed as `1000000` instead of `1E+6` ([#225](https://github.com/esploro-group/bondfoundry/issues/225)).
+- FIX order router rejects a malformed `TransactTime (60)` or `SettlDate (64)` instead of reading only its first 8 characters or booking without the requested settlement date ([#232](https://github.com/esploro-group/bondfoundry/issues/232)).
+- `MockCurveProvider` keeps a zero `base_rate` or `slope` instead of replacing it with the default, so a flat or zero-rate mock curve and a shift that lands on zero now work ([#231](https://github.com/esploro-group/bondfoundry/issues/231)).
 - `enrich_framework_ref` no longer adds cross-framework ids to the caller's `cross_refs` lists; it now returns a fully separate copy as documented ([#233](https://github.com/esploro-group/bondfoundry/issues/233)).
 - `A2APeer` rejects a zero or negative `max_pending` instead of creating an inbox with no size limit ([#227](https://github.com/esploro-group/bondfoundry/issues/227)).
 - `InstrumentCreate` rejects a `maturity_date` on or before `issue_date` ([#228](https://github.com/esploro-group/bondfoundry/issues/228)).
