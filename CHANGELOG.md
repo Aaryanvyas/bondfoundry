@@ -7,6 +7,11 @@ Notable changes to BondFoundry. The format follows
 
 ### Added
 
+- Optional `bondfoundry-governed` stdio MCP server entry in `.mcp.json` (fails fast naming
+  missing `DATABASE_URL` / `BONDFOUNDRY_ACTOR_ID` while keeping the `bondfoundry` desk server
+  working), updated `scripts/ci/check_plugin.py` validation, and `llm:` actor setup docs in
+  `documentation/integrations/agent-harnesses.md`
+  ([#119](https://github.com/esploro-group/bondfoundry/issues/119)).
 - Added a plugin icon for Claude Code and Codex using the existing BondFoundry logo
   ([#116](https://github.com/esploro-group/bondfoundry/issues/116)).
 - Per-`PolicyConfig` pluggable tool-tier registry (`tool_tiers:` in `policy.yaml`, `PolicyConfig.register_tools()`, `PolicyConfig.tier_for()`, `OpContext.from_config()`), fail-closed validation against lowering built-in tiers or conflicting duplicate registrations, and `tier_source` (`"built-in"` | `"config"`) on every gate `Decision` ([#146](https://github.com/esploro-group/bondfoundry/issues/146)).
