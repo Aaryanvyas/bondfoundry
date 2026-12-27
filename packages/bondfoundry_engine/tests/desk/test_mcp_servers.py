@@ -607,10 +607,17 @@ async def test_governed_stdio_seeded_postgres_roundtrip() -> None:
         init = await session.initialize()
         assert init.serverInfo.name == "bondfoundry-engine"
 
+        def _as_items(res: object) -> list[dict[str, object]]:
+            sc = getattr(res, "structuredContent", None)
+            if isinstance(sc, dict) and isinstance(sc.get("result"), list):
+                return list(sc["result"])
+            parsed = [json.loads(c.text) for c in getattr(res, "content", [])]
+            return parsed[0] if len(parsed) == 1 and isinstance(parsed[0], list) else parsed
+
         pos_res = await session.call_tool("list_positions", {"portfolio_id": "demo:treasury"})
         assert not pos_res.isError, pos_res.content
-        positions = json.loads(pos_res.content[0].text)
-        assert isinstance(positions, list) and len(positions) > 0
+        positions = _as_items(pos_res)
+        assert len(positions) > 0
 
         trade_res = await session.call_tool(
             "create_trade",
@@ -632,5 +639,5 @@ async def test_governed_stdio_seeded_postgres_roundtrip() -> None:
             {"actor_id": "llm:claude-code", "tool_name": "create_trade", "limit": 5},
         )
         assert not audit_res.isError, audit_res.content
-        events = json.loads(audit_res.content[0].text)
+        events = _as_items(audit_res)
         assert any(e["event_type"] == "approval_requested" for e in events), events
