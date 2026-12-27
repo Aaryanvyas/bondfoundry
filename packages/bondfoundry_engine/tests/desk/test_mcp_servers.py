@@ -640,4 +640,4 @@ async def test_governed_stdio_seeded_postgres_roundtrip() -> None:
         )
         assert not audit_res.isError, audit_res.content
         events = _as_items(audit_res)
-        assert any(e["event_type"] == "approval_requested" for e in events), events
+        assert any(e["event_type"] == "APPROVAL_REQUESTED" for e in events), events

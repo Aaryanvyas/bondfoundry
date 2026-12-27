@@ -241,7 +241,7 @@ With that in place, restart Claude Code (or Codex) with those environment variab
 2. Ask to call `create_trade` for `2,000,000` notional (above the default `1,000,000` USD
    materiality threshold) — returns `requires_human_approval: true` with a signed approval
    envelope instead of executing.
-3. Call `query_audit` for `actor_id="llm:claude-code"` — shows an `approval_requested` row
+3. Call `query_audit` for `actor_id="llm:claude-code"` — shows an `APPROVAL_REQUESTED` row
    recorded in the hash-chained audit log.
 
 ## Worked example
