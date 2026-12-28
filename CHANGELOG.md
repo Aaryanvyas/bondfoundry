@@ -12,6 +12,7 @@ Notable changes to BondFoundry. The format follows
   working), updated `scripts/ci/check_plugin.py` validation, and `llm:` actor setup docs in
   `documentation/integrations/agent-harnesses.md`
   ([#119](https://github.com/esploro-group/bondfoundry/issues/119)).
+- `bondfoundry-finos market-access`: check the desk's pre-trade controls against carveout's `us-market-access` pack (SEC 15c3-5) and add the decision record to the evidence pack (#139).
 - Added a plugin icon for Claude Code and Codex using the existing BondFoundry logo
   ([#116](https://github.com/esploro-group/bondfoundry/issues/116)).
 - Per-`PolicyConfig` pluggable tool-tier registry (`tool_tiers:` in `policy.yaml`, `PolicyConfig.register_tools()`, `PolicyConfig.tier_for()`, `OpContext.from_config()`), fail-closed validation against lowering built-in tiers or conflicting duplicate registrations, and `tier_source` (`"built-in"` | `"config"`) on every gate `Decision` ([#146](https://github.com/esploro-group/bondfoundry/issues/146)).
@@ -34,6 +35,12 @@ Notable changes to BondFoundry. The format follows
   ([#117](https://github.com/esploro-group/bondfoundry/issues/117)).
 - Added tests for the 30/360 and 30E/360 month-end day-count rules
   ([#19](https://github.com/esploro-group/bondfoundry/issues/19)).
+- Time-window `blackouts:` clause in the policy gate (`PolicyConfig.blackouts`,
+  `BlackoutWindow`, `BlackoutEffect`, `PolicyReason.BLACKOUT`, `evaluate(..., now=...)`): blocks or
+  holds T1+ actions during `[start, end)` with the window's name in the rule text, keeps the stricter
+  of the tier-check and blackout outcomes, never blocks T0, and rejects `[]`, unknown effects, naive
+  timestamps and `start >= end` at load time
+  ([#148](https://github.com/esploro-group/bondfoundry/issues/148)).
 
 ### Changed
 
